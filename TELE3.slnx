@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="TELE3.API/TELE3.API.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="TELE3/TELE3.csproj" Id="b5724f0f-599e-412e-ada6-1142b20f3d8e">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+</Solution>

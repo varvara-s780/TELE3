@@ -1,0 +1,139 @@
+﻿<Window x:Class="TELE3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Информационная система Теле3" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen" Loaded="Window_Loaded"
+        Background="#F4F7F6">
+
+    <Window.Resources>
+    
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#0078D7"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="15,5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+        <Style TargetType="PasswordBox">
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="AutoGenerateColumns" Value="True"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="AlternatingRowBackground" Value="#EAF2F8"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+
+        <Border x:Name="AuthPanel" Background="White" Width="400" Height="300" CornerRadius="10" 
+                VerticalAlignment="Center" HorizontalAlignment="Center"
+                BorderBrush="#D3D3D3" BorderThickness="1">
+            <StackPanel VerticalAlignment="Center" Margin="30">
+                <TextBlock Text="Вход в систему" FontSize="24" FontWeight="Bold" Foreground="#333" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                <TextBlock Text="Логин:" FontWeight="SemiBold"/>
+                <TextBox x:Name="txtLogin" />
+
+                <TextBlock Text="Пароль:" FontWeight="SemiBold" Margin="0,10,0,0"/>
+                <PasswordBox x:Name="txtPassword" />
+
+                <Button Content="Войти" Click="BtnLogin_Click" Margin="0,20,0,0" Height="35"/>
+                <TextBlock x:Name="txtError" Foreground="Red" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+            </StackPanel>
+        </Border>
+
+     
+        <Grid x:Name="MainAppPanel" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="#0078D7" Padding="15,10">
+                <Grid>
+                    <TextBlock x:Name="txtStatus" Text="Вы вошли как:" Foreground="White" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Button Content="Выйти" Click="BtnLogout_Click" HorizontalAlignment="Right" 
+                            Background="#E74C3C" Width="100" Height="30"/>
+                </Grid>
+            </Border>
+
+            <TabControl x:Name="MainTabs" Grid.Row="1" Margin="10" Background="Transparent">
+
+                <TabItem Header="Клиенты">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+                            <TextBlock Text="Поиск по номеру:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold"/>
+                            <TextBox x:Name="txtSearchPhone" Width="150" />
+                            <Button Content="Найти" Click="BtnSearchPhone_Click" Background="#2ECC71"/>
+                            <Button Content="Сбросить" Click="BtnRefreshClients_Click" Background="#95A5A6"/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="AdminButtonsPanel" Orientation="Horizontal" Grid.Row="1" Margin="0,0,0,10" Visibility="Collapsed">
+                            <Button Content="Добавить клиента" Click="BtnAddClient_Click" Background="#3498DB" Margin="0,0,5,0"/>
+                            <Button Content="Редактировать" Click="BtnEditClient_Click" Background="#F39C12" Margin="0,0,5,0"/>
+                            <Button Content="Удалить" Click="BtnDeleteClient_Click" Background="#E74C3C"/>
+                        </StackPanel>
+
+                        <DataGrid x:Name="dgClients" Grid.Row="2" SelectionMode="Single" MouseDoubleClick="DgClients_MouseDoubleClick"/>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Тарифы" x:Name="TabTariffs">
+                    <Grid Margin="10">
+                        <DataGrid x:Name="dgTariffs"/>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Расчет за месяц">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+                            <TextBlock Text="Месяц (ГГГГ-ММ):" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold"/>
+                            <TextBox x:Name="txtMonth" Width="100" Text="2026-11" />
+                            <Button Content="Рассчитать" Click="BtnCalculate_Click" Background="#2ECC71"/>
+                        </StackPanel>
+                        <DataGrid x:Name="dgCalc" Grid.Row="1"/>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Задолженности">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Button Content="Показать должников" Click="BtnShowDebtors_Click" HorizontalAlignment="Left" Margin="0,0,0,10" Background="#E74C3C"/>
+                        <DataGrid x:Name="dgDebtors" Grid.Row="1"/>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Звонки">
+                    <Grid Margin="10">
+                        <DataGrid x:Name="dgCalls"/>
+                    </Grid>
+                </TabItem>
+
+            </TabControl>
+        </Grid>
+    </Grid>
+</Window>

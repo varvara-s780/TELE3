@@ -1,0 +1,443 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище user44_dbModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="TEL_Klienty">
+          <Key>
+            <PropertyRef Name="ID_klienta" />
+          </Key>
+          <Property Name="ID_klienta" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Familiya" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Imya" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Otchestvo" Type="nvarchar" MaxLength="50" />
+          <Property Name="Pasport" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Adres" Type="nvarchar" MaxLength="150" />
+          <Property Name="Nomer_telefona" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ID_tarifa" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TEL_Plategi">
+          <Key>
+            <PropertyRef Name="ID_platezha" />
+          </Key>
+          <Property Name="ID_platezha" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_klienta" Type="int" Nullable="false" />
+          <Property Name="Data_platezha" Type="datetime" Nullable="false" />
+          <Property Name="Summa" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TEL_Polzovateli">
+          <Key>
+            <PropertyRef Name="ID_polzovatelya1" />
+          </Key>
+          <Property Name="ID_polzovatelya1" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Login1" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Parol" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ID_roli" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TEL_Roli">
+          <Key>
+            <PropertyRef Name="ID_roli" />
+          </Key>
+          <Property Name="ID_roli" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazvanie_roli" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TEL_Tarify">
+          <Key>
+            <PropertyRef Name="ID_tarifa" />
+          </Key>
+          <Property Name="ID_tarifa" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazvanie" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Abonplata" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Cena_zvonka" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Cena_SMS" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Cena_interneta" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TEL_TipZvonka">
+          <Key>
+            <PropertyRef Name="ID_tipa" />
+          </Key>
+          <Property Name="ID_tipa" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazvanie" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TEL_Zvonki">
+          <Key>
+            <PropertyRef Name="ID_zvonka" />
+          </Key>
+          <Property Name="ID_zvonka" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_klienta" Type="int" Nullable="false" />
+          <Property Name="Data_zvonka" Type="datetime" Nullable="false" />
+          <Property Name="ID_tipa" Type="int" Nullable="false" />
+          <Property Name="Dlitelnost" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Klient_Tarif">
+          <End Role="TEL_Tarify" Type="Self.TEL_Tarify" Multiplicity="1" />
+          <End Role="TEL_Klienty" Type="Self.TEL_Klienty" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEL_Tarify">
+              <PropertyRef Name="ID_tarifa" />
+            </Principal>
+            <Dependent Role="TEL_Klienty">
+              <PropertyRef Name="ID_tarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Platezh_Klient">
+          <End Role="TEL_Klienty" Type="Self.TEL_Klienty" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TEL_Plategi" Type="Self.TEL_Plategi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEL_Klienty">
+              <PropertyRef Name="ID_klienta" />
+            </Principal>
+            <Dependent Role="TEL_Plategi">
+              <PropertyRef Name="ID_klienta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_User_Role_V2">
+          <End Role="TEL_Roli" Type="Self.TEL_Roli" Multiplicity="1" />
+          <End Role="TEL_Polzovateli" Type="Self.TEL_Polzovateli" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEL_Roli">
+              <PropertyRef Name="ID_roli" />
+            </Principal>
+            <Dependent Role="TEL_Polzovateli">
+              <PropertyRef Name="ID_roli" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zvonok_Klient">
+          <End Role="TEL_Klienty" Type="Self.TEL_Klienty" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TEL_Zvonki" Type="Self.TEL_Zvonki" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEL_Klienty">
+              <PropertyRef Name="ID_klienta" />
+            </Principal>
+            <Dependent Role="TEL_Zvonki">
+              <PropertyRef Name="ID_klienta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zvonok_Tip">
+          <End Role="TEL_TipZvonka" Type="Self.TEL_TipZvonka" Multiplicity="1" />
+          <End Role="TEL_Zvonki" Type="Self.TEL_Zvonki" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEL_TipZvonka">
+              <PropertyRef Name="ID_tipa" />
+            </Principal>
+            <Dependent Role="TEL_Zvonki">
+              <PropertyRef Name="ID_tipa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище user44_dbModelContainer">
+          <EntitySet Name="TEL_Klienty" EntityType="Self.TEL_Klienty" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TEL_Plategi" EntityType="Self.TEL_Plategi" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TEL_Polzovateli" EntityType="Self.TEL_Polzovateli" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TEL_Roli" EntityType="Self.TEL_Roli" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TEL_Tarify" EntityType="Self.TEL_Tarify" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TEL_TipZvonka" EntityType="Self.TEL_TipZvonka" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TEL_Zvonki" EntityType="Self.TEL_Zvonki" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Klient_Tarif" Association="Self.FK_Klient_Tarif">
+            <End Role="TEL_Tarify" EntitySet="TEL_Tarify" />
+            <End Role="TEL_Klienty" EntitySet="TEL_Klienty" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Platezh_Klient" Association="Self.FK_Platezh_Klient">
+            <End Role="TEL_Klienty" EntitySet="TEL_Klienty" />
+            <End Role="TEL_Plategi" EntitySet="TEL_Plategi" />
+          </AssociationSet>
+          <AssociationSet Name="FK_User_Role_V2" Association="Self.FK_User_Role_V2">
+            <End Role="TEL_Roli" EntitySet="TEL_Roli" />
+            <End Role="TEL_Polzovateli" EntitySet="TEL_Polzovateli" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zvonok_Klient" Association="Self.FK_Zvonok_Klient">
+            <End Role="TEL_Klienty" EntitySet="TEL_Klienty" />
+            <End Role="TEL_Zvonki" EntitySet="TEL_Zvonki" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zvonok_Tip" Association="Self.FK_Zvonok_Tip">
+            <End Role="TEL_TipZvonka" EntitySet="TEL_TipZvonka" />
+            <End Role="TEL_Zvonki" EntitySet="TEL_Zvonki" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="user44_dbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="TEL_Klienty">
+          <Key>
+            <PropertyRef Name="ID_klienta" />
+          </Key>
+          <Property Name="ID_klienta" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Familiya" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Imya" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Otchestvo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Pasport" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Adres" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Nomer_telefona" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ID_tarifa" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="TEL_Tarify" Relationship="Self.FK_Klient_Tarif" FromRole="TEL_Klienty" ToRole="TEL_Tarify" />
+          <NavigationProperty Name="TEL_Plategi" Relationship="Self.FK_Platezh_Klient" FromRole="TEL_Klienty" ToRole="TEL_Plategi" />
+          <NavigationProperty Name="TEL_Zvonki" Relationship="Self.FK_Zvonok_Klient" FromRole="TEL_Klienty" ToRole="TEL_Zvonki" />
+        </EntityType>
+        <EntityType Name="TEL_Plategi">
+          <Key>
+            <PropertyRef Name="ID_platezha" />
+          </Key>
+          <Property Name="ID_platezha" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_klienta" Type="Int32" Nullable="false" />
+          <Property Name="Data_platezha" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Summa" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="TEL_Klienty" Relationship="Self.FK_Platezh_Klient" FromRole="TEL_Plategi" ToRole="TEL_Klienty" />
+        </EntityType>
+        <EntityType Name="TEL_Polzovateli">
+          <Key>
+            <PropertyRef Name="ID_polzovatelya1" />
+          </Key>
+          <Property Name="ID_polzovatelya1" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Login1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Parol" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ID_roli" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="TEL_Roli" Relationship="Self.FK_User_Role_V2" FromRole="TEL_Polzovateli" ToRole="TEL_Roli" />
+        </EntityType>
+        <EntityType Name="TEL_Roli">
+          <Key>
+            <PropertyRef Name="ID_roli" />
+          </Key>
+          <Property Name="ID_roli" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazvanie_roli" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="TEL_Polzovateli" Relationship="Self.FK_User_Role_V2" FromRole="TEL_Roli" ToRole="TEL_Polzovateli" />
+        </EntityType>
+        <EntityType Name="TEL_Tarify">
+          <Key>
+            <PropertyRef Name="ID_tarifa" />
+          </Key>
+          <Property Name="ID_tarifa" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazvanie" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Abonplata" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Cena_zvonka" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Cena_SMS" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Cena_interneta" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="TEL_Klienty" Relationship="Self.FK_Klient_Tarif" FromRole="TEL_Tarify" ToRole="TEL_Klienty" />
+        </EntityType>
+        <EntityType Name="TEL_TipZvonka">
+          <Key>
+            <PropertyRef Name="ID_tipa" />
+          </Key>
+          <Property Name="ID_tipa" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazvanie" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="TEL_Zvonki" Relationship="Self.FK_Zvonok_Tip" FromRole="TEL_TipZvonka" ToRole="TEL_Zvonki" />
+        </EntityType>
+        <EntityType Name="TEL_Zvonki">
+          <Key>
+            <PropertyRef Name="ID_zvonka" />
+          </Key>
+          <Property Name="ID_zvonka" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_klienta" Type="Int32" Nullable="false" />
+          <Property Name="Data_zvonka" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ID_tipa" Type="Int32" Nullable="false" />
+          <Property Name="Dlitelnost" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="TEL_Klienty" Relationship="Self.FK_Zvonok_Klient" FromRole="TEL_Zvonki" ToRole="TEL_Klienty" />
+          <NavigationProperty Name="TEL_TipZvonka" Relationship="Self.FK_Zvonok_Tip" FromRole="TEL_Zvonki" ToRole="TEL_TipZvonka" />
+        </EntityType>
+        <Association Name="FK_Klient_Tarif">
+          <End Role="TEL_Tarify" Type="Self.TEL_Tarify" Multiplicity="1" />
+          <End Role="TEL_Klienty" Type="Self.TEL_Klienty" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEL_Tarify">
+              <PropertyRef Name="ID_tarifa" />
+            </Principal>
+            <Dependent Role="TEL_Klienty">
+              <PropertyRef Name="ID_tarifa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Platezh_Klient">
+          <End Role="TEL_Klienty" Type="Self.TEL_Klienty" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TEL_Plategi" Type="Self.TEL_Plategi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEL_Klienty">
+              <PropertyRef Name="ID_klienta" />
+            </Principal>
+            <Dependent Role="TEL_Plategi">
+              <PropertyRef Name="ID_klienta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zvonok_Klient">
+          <End Role="TEL_Klienty" Type="Self.TEL_Klienty" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TEL_Zvonki" Type="Self.TEL_Zvonki" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEL_Klienty">
+              <PropertyRef Name="ID_klienta" />
+            </Principal>
+            <Dependent Role="TEL_Zvonki">
+              <PropertyRef Name="ID_klienta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_User_Role_V2">
+          <End Role="TEL_Roli" Type="Self.TEL_Roli" Multiplicity="1" />
+          <End Role="TEL_Polzovateli" Type="Self.TEL_Polzovateli" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEL_Roli">
+              <PropertyRef Name="ID_roli" />
+            </Principal>
+            <Dependent Role="TEL_Polzovateli">
+              <PropertyRef Name="ID_roli" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zvonok_Tip">
+          <End Role="TEL_TipZvonka" Type="Self.TEL_TipZvonka" Multiplicity="1" />
+          <End Role="TEL_Zvonki" Type="Self.TEL_Zvonki" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TEL_TipZvonka">
+              <PropertyRef Name="ID_tipa" />
+            </Principal>
+            <Dependent Role="TEL_Zvonki">
+              <PropertyRef Name="ID_tipa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="user44_dbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="TEL_Klienty" EntityType="Self.TEL_Klienty" />
+          <EntitySet Name="TEL_Plategi" EntityType="Self.TEL_Plategi" />
+          <EntitySet Name="TEL_Polzovateli" EntityType="Self.TEL_Polzovateli" />
+          <EntitySet Name="TEL_Roli" EntityType="Self.TEL_Roli" />
+          <EntitySet Name="TEL_Tarify" EntityType="Self.TEL_Tarify" />
+          <EntitySet Name="TEL_TipZvonka" EntityType="Self.TEL_TipZvonka" />
+          <EntitySet Name="TEL_Zvonki" EntityType="Self.TEL_Zvonki" />
+          <AssociationSet Name="FK_Klient_Tarif" Association="Self.FK_Klient_Tarif">
+            <End Role="TEL_Tarify" EntitySet="TEL_Tarify" />
+            <End Role="TEL_Klienty" EntitySet="TEL_Klienty" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Platezh_Klient" Association="Self.FK_Platezh_Klient">
+            <End Role="TEL_Klienty" EntitySet="TEL_Klienty" />
+            <End Role="TEL_Plategi" EntitySet="TEL_Plategi" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zvonok_Klient" Association="Self.FK_Zvonok_Klient">
+            <End Role="TEL_Klienty" EntitySet="TEL_Klienty" />
+            <End Role="TEL_Zvonki" EntitySet="TEL_Zvonki" />
+          </AssociationSet>
+          <AssociationSet Name="FK_User_Role_V2" Association="Self.FK_User_Role_V2">
+            <End Role="TEL_Roli" EntitySet="TEL_Roli" />
+            <End Role="TEL_Polzovateli" EntitySet="TEL_Polzovateli" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zvonok_Tip" Association="Self.FK_Zvonok_Tip">
+            <End Role="TEL_TipZvonka" EntitySet="TEL_TipZvonka" />
+            <End Role="TEL_Zvonki" EntitySet="TEL_Zvonki" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище user44_dbModelContainer" CdmEntityContainer="user44_dbEntities">
+          <EntitySetMapping Name="TEL_Klienty">
+            <EntityTypeMapping TypeName="user44_dbModel.TEL_Klienty">
+              <MappingFragment StoreEntitySet="TEL_Klienty">
+                <ScalarProperty Name="ID_klienta" ColumnName="ID_klienta" />
+                <ScalarProperty Name="Familiya" ColumnName="Familiya" />
+                <ScalarProperty Name="Imya" ColumnName="Imya" />
+                <ScalarProperty Name="Otchestvo" ColumnName="Otchestvo" />
+                <ScalarProperty Name="Pasport" ColumnName="Pasport" />
+                <ScalarProperty Name="Adres" ColumnName="Adres" />
+                <ScalarProperty Name="Nomer_telefona" ColumnName="Nomer_telefona" />
+                <ScalarProperty Name="ID_tarifa" ColumnName="ID_tarifa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TEL_Plategi">
+            <EntityTypeMapping TypeName="user44_dbModel.TEL_Plategi">
+              <MappingFragment StoreEntitySet="TEL_Plategi">
+                <ScalarProperty Name="ID_platezha" ColumnName="ID_platezha" />
+                <ScalarProperty Name="ID_klienta" ColumnName="ID_klienta" />
+                <ScalarProperty Name="Data_platezha" ColumnName="Data_platezha" />
+                <ScalarProperty Name="Summa" ColumnName="Summa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TEL_Polzovateli">
+            <EntityTypeMapping TypeName="user44_dbModel.TEL_Polzovateli">
+              <MappingFragment StoreEntitySet="TEL_Polzovateli">
+                <ScalarProperty Name="ID_polzovatelya1" ColumnName="ID_polzovatelya1" />
+                <ScalarProperty Name="Login1" ColumnName="Login1" />
+                <ScalarProperty Name="Parol" ColumnName="Parol" />
+                <ScalarProperty Name="ID_roli" ColumnName="ID_roli" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TEL_Roli">
+            <EntityTypeMapping TypeName="user44_dbModel.TEL_Roli">
+              <MappingFragment StoreEntitySet="TEL_Roli">
+                <ScalarProperty Name="ID_roli" ColumnName="ID_roli" />
+                <ScalarProperty Name="Nazvanie_roli" ColumnName="Nazvanie_roli" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TEL_Tarify">
+            <EntityTypeMapping TypeName="user44_dbModel.TEL_Tarify">
+              <MappingFragment StoreEntitySet="TEL_Tarify">
+                <ScalarProperty Name="ID_tarifa" ColumnName="ID_tarifa" />
+                <ScalarProperty Name="Nazvanie" ColumnName="Nazvanie" />
+                <ScalarProperty Name="Abonplata" ColumnName="Abonplata" />
+                <ScalarProperty Name="Cena_zvonka" ColumnName="Cena_zvonka" />
+                <ScalarProperty Name="Cena_SMS" ColumnName="Cena_SMS" />
+                <ScalarProperty Name="Cena_interneta" ColumnName="Cena_interneta" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TEL_TipZvonka">
+            <EntityTypeMapping TypeName="user44_dbModel.TEL_TipZvonka">
+              <MappingFragment StoreEntitySet="TEL_TipZvonka">
+                <ScalarProperty Name="ID_tipa" ColumnName="ID_tipa" />
+                <ScalarProperty Name="Nazvanie" ColumnName="Nazvanie" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TEL_Zvonki">
+            <EntityTypeMapping TypeName="user44_dbModel.TEL_Zvonki">
+              <MappingFragment StoreEntitySet="TEL_Zvonki">
+                <ScalarProperty Name="ID_zvonka" ColumnName="ID_zvonka" />
+                <ScalarProperty Name="ID_klienta" ColumnName="ID_klienta" />
+                <ScalarProperty Name="Data_zvonka" ColumnName="Data_zvonka" />
+                <ScalarProperty Name="ID_tipa" ColumnName="ID_tipa" />
+                <ScalarProperty Name="Dlitelnost" ColumnName="Dlitelnost" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="aaa318e43abc4d648da929e55c2831c3" Name="Diagram1">
+        <EntityTypeShape EntityType="user44_dbModel.TEL_Klienty" Width="1.5" PointX="3" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="user44_dbModel.TEL_Plategi" Width="1.5" PointX="5.25" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="user44_dbModel.TEL_Polzovateli" Width="1.5" PointX="8" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="user44_dbModel.TEL_Roli" Width="1.5" PointX="5.75" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="user44_dbModel.TEL_Tarify" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="user44_dbModel.TEL_TipZvonka" Width="1.5" PointX="3" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="user44_dbModel.TEL_Zvonki" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="user44_dbModel.FK_Klient_Tarif" ManuallyRouted="false" />
+        <AssociationConnector Association="user44_dbModel.FK_Platezh_Klient" ManuallyRouted="false" />
+        <AssociationConnector Association="user44_dbModel.FK_Zvonok_Klient" ManuallyRouted="false" />
+        <AssociationConnector Association="user44_dbModel.FK_User_Role_V2" ManuallyRouted="false" />
+        <AssociationConnector Association="user44_dbModel.FK_Zvonok_Tip" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
